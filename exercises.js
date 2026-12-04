@@ -207,7 +207,13 @@ const exerciseLevels = {
     "intermediate", "beginner", "beginner", "intermediate",
     "beginner", "beginner", "intermediate", "advanced"
   ]
-};
+};,gymnastics: [
+  "beginner", "beginner", "beginner", "beginner",
+  "beginner", "beginner", "intermediate", "beginner",
+  "beginner", "beginner", "intermediate", "beginner",
+  "intermediate", "intermediate", "beginner", "beginner",
+  "intermediate", "beginner", "intermediate", "intermediate"
+]
 
   
 
