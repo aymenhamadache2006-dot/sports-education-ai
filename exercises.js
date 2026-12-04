@@ -163,7 +163,18 @@ const SPORTS_EXERCISES = {
   }
 };
 
-/* تجهيز بيانات التمارين */
+
+/* تجهيز بيانات التمارين وتصنيف مستوياتها */
+
+const exerciseLevels = {
+  football: [
+    "beginner", "beginner", "beginner", "intermediate",
+    "intermediate", "beginner", "advanced", "intermediate",
+    "beginner", "intermediate", "intermediate", "intermediate",
+    "intermediate", "advanced", "intermediate", "intermediate",
+    "advanced", "intermediate", "intermediate", "advanced"
+  ]
+};
 
 Object.keys(SPORTS_EXERCISES).forEach(sportKey => {
   const sport = SPORTS_EXERCISES[sportKey];
@@ -173,7 +184,9 @@ Object.keys(SPORTS_EXERCISES).forEach(sportKey => {
     name: item[0],
     objective: item[1],
     equipment: item[2],
-    level: "مبتدئ إلى متقدم حسب التدرج",
+
+    level: exerciseLevels[sportKey]?.[index] || "beginner",
+
     duration: "5 إلى 8 دقائق",
     instructions: [
       "شرح التمرين وتوضيح الهدف منه.",
