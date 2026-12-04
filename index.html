@@ -3,209 +3,517 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b2b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102238">
 <title>Sports Education AI</title>
 <style>
+:root{--navy:#102238;--green:#16a779;--bg:#f2f6f8;--ink:#203247;--muted:#718096}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172438}
-header{background:#101b2b;color:white;padding:22px 18px}
-.brand{font-size:23px;font-weight:bold;color:#61d6a5}
-header p{color:#c4d1df;font-size:14px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
-select,input,button{font:inherit}
-nav select{padding:9px;border-radius:8px}
-main{max-width:760px;margin:25px auto;padding:0 15px}
-.hero{background:#183653;color:white;padding:25px;border-radius:17px;margin-bottom:20px}
-.hero h1{font-size:25px;margin-top:0}
-.hero p{line-height:1.8;color:#d6e6f3}
-.card{background:white;border-radius:15px;padding:20px;margin-bottom:20px;box-shadow:0 3px 15px #17243812}
-h2{font-size:20px;color:#183653}
-label{display:block;font-weight:bold;margin:14px 0 7px}
-input,select{width:100%;padding:12px;border:1px solid #d6deea;border-radius:9px;background:white}
-button{border:0;border-radius:10px;padding:14px;background:#159b70;color:white;font-weight:bold;width:100%;margin-top:20px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:bold;color:#64e0b2}
+header p{color:#c6d4e2;font-size:13px;line-height:1.6}
+select,input,button,textarea{font:inherit}
+nav select{width:auto;min-width:105px;padding:9px;border-radius:8px}
+main{max-width:850px;margin:22px auto;padding:0 13px}
+.hero{background:linear-gradient(130deg,#173e58,#102238);color:white;padding:24px;border-radius:17px;margin-bottom:17px}
+.hero h1{font-size:25px;margin:0 0 10px}
+.hero p{line-height:1.8;color:#d5e4ee}
+.pill{background:#d9f7eb;color:#087653;padding:6px 11px;border-radius:30px;font-size:12px;display:inline-block}
+.card{background:white;padding:19px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 14px #142b4010}
+h2{font-size:19px;color:#173e58;margin-top:0}
+h3{font-size:16px;color:#087b59}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{min-width:0}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d7e0e8;border-radius:9px;background:white;color:#203247}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:10px;padding:13px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
 button:active{opacity:.8}
-.result{display:none;line-height:1.9}
-.result h3{color:#159b70;border-bottom:1px solid #e5eaf0;padding-bottom:6px}
-.result p{white-space:pre-line}
-.tag{display:inline-block;background:#e5f7ef;color:#08764f;padding:5px 10px;border-radius:20px;font-size:12px}
-footer{text-align:center;color:#718096;padding:25px;font-size:13px}
+.primary{width:100%;margin-top:18px}
+.secondary{background:#e8f2ee;color:#087653}
+.danger{background:#fff0ef;color:#a13b34}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px}
+.tabs button{white-space:nowrap;background:#e2eaf0;color:#25425b}
+.tabs button.active{background:var(--navy);color:white}
+.panel{display:none}
+.panel.active{display:block}
+.result{display:none}
+.result h3{border-bottom:1px solid #e8edf1;padding-bottom:7px}
+.exercise{border:1px solid #e0e8ee;border-radius:11px;padding:13px;margin:10px 0}
+.exercise small{color:var(--muted)}
+.exercise p{line-height:1.7;white-space:pre-line}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.meta span{font-size:12px;background:#edf4f6;padding:5px 8px;border-radius:20px}
+.notice{background:#fff8e6;padding:12px;border-radius:9px;line-height:1.7;font-size:13px}
+.check{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}
+.check input{width:auto}
+.saved-item{border:1px solid #e1e8ed;padding:12px;border-radius:10px;margin:10px 0}
+.saved-item button{width:auto;margin:5px 3px 0 0;padding:8px 12px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border:1px solid #dce5eb;padding:9px;text-align:start}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero h1{font-size:22px}}
+@media print{header,.hero,.tabs,#planner,#library,#about,.actions,footer{display:none!important}body{background:white}.card{box-shadow:none}.result{display:block!important}}
 </style>
 </head>
 <body>
 <header>
 <nav>
 <div class="brand">🏅 Sports Education AI</div>
-<select id="language" onchange="changeLanguage()">
+<select id="language" onchange="setLanguage(this.value)">
 <option value="ar">العربية</option>
 <option value="fr">Français</option>
 <option value="en">English</option>
 </select>
 </nav>
-<p id="subtitle">مساعدك الذكي في التربية البدنية والرياضية</p>
+<p id="subtitle">منصة ذكية لإعداد وتنظيم حصص التربية البدنية والرياضية</p>
 </header>
 
 <main>
 <section class="hero">
-<h1 id="welcome">خطط حصتك الرياضية بذكاء!</h1>
-<p id="intro">أنشئ حصصاً رياضية منظمة وفق الأهداف التعليمية ومستوى المشاركين والوقت والمعدات المتاحة.</p>
-<span class="tag" id="tag">للمعلمين والطلاب والمدربين</span>
+<h1 id="welcome">خطط حصتك الرياضية باحترافية</h1>
+<p id="intro">مساعدك التربوي لإعداد حصص رياضية منظمة، وبناء تمارين متدرجة، وتقييم تعلم المشاركين.</p>
+<span class="pill" id="audience">للأساتذة والطلاب والمدربين</span>
 </section>
 
-<section class="card">
-<h2 id="formTitle">⚽ إعداد حصة رياضية جديدة</h2>
-<form id="lessonForm">
+<div class="tabs">
+<button class="active" onclick="tab('planner',this)" id="tabPlan">إعداد حصة</button>
+<button onclick="tab('library',this)" id="tabLibrary">حصصي المحفوظة</button>
+<button onclick="tab('about',this)" id="tabAbout">عن المنصة</button>
+</div>
+
+<section id="planner" class="panel active">
+<div class="card">
+<h2 id="formTitle">⚙️ معلومات الحصة الرياضية</h2>
+<form id="form">
+<div class="grid">
+<div class="field">
+<label id="roleLabel">صفة المستخدم</label>
+<select id="role">
+<option value="teacher">أستاذ</option>
+<option value="student">طالب جامعي</option>
+<option value="coach">مدرب</option>
+</select>
+</div>
+<div class="field">
 <label id="sportLabel">الانضباط الرياضي</label>
 <select id="sport">
 <option value="football">كرة القدم</option>
 <option value="basketball">كرة السلة</option>
 <option value="handball">كرة اليد</option>
-<option value="athletics">ألعاب القوى</option>
 <option value="volleyball">الكرة الطائرة</option>
-<option value="gymnastics">الجمباز</option>
+<option value="athletics">ألعاب القوى</option>
+<option value="gymnastics">الجمباز الأساسي</option>
 </select>
-
-<label id="ageLabel">عمر المشاركين</label>
-<input id="age" type="number" min="5" max="80" placeholder="مثال: 14" required>
-
-<label id="levelLabel">مستوى المشاركين</label>
+</div>
+<div class="field">
+<label id="ageLabel">الفئة العمرية</label>
+<input id="age" type="number" min="6" max="80" value="14" required>
+</div>
+<div class="field">
+<label id="levelLabel">المستوى</label>
 <select id="level">
-<option value="beginner" id="beginner">مبتدئ</option>
-<option value="intermediate" id="intermediate">متوسط</option>
-<option value="advanced" id="advanced">متقدم</option>
+<option value="beginner">مبتدئ</option>
+<option value="intermediate">متوسط</option>
+<option value="advanced">متقدم</option>
 </select>
-
-<label id="timeLabel">الوقت المتاح بالدقائق</label>
-<input id="time" type="number" min="15" max="180" value="60" required>
-
-<label id="numberLabel">عدد المشاركين</label>
-<input id="number" type="number" min="1" max="100" value="20">
-
-<label id="objectiveLabel">الأهداف التعليمية</label>
-<input id="objective" placeholder="مثال: تحسين التمرير والتحكم بالكرة">
-
+</div>
+<div class="field">
+<label id="timeLabel">مدة الحصة بالدقائق</label>
+<input id="duration" type="number" min="20" max="180" value="60" required>
+</div>
+<div class="field">
+<label id="countLabel">عدد المشاركين</label>
+<input id="count" type="number" min="1" max="100" value="20">
+</div>
+</div>
+<label id="objectiveLabel">الهدف التعليمي الرئيسي</label>
+<textarea id="objective" placeholder="مثال: تعلم التمرير وتحسين التحكم بالكرة"></textarea>
 <label id="equipmentLabel">المعدات المتاحة</label>
-<input id="equipment" placeholder="مثال: كرات وأقماع وصفارة">
-
-<button type="submit" id="generate">إنشاء الحصة الرياضية ✨</button>
+<input id="equipment" placeholder="مثال: كرات، أقماع، صافرة">
+<label id="spaceLabel">المساحة المتاحة</label>
+<select id="space">
+<option value="field">ملعب رياضي</option>
+<option value="gym">قاعة رياضية</option>
+<option value="small">مساحة محدودة</option>
+<option value="outdoor">فضاء خارجي</option>
+</select>
+<label id="methodLabel">طريقة تنظيم العمل</label>
+<select id="method">
+<option value="groups">مجموعات</option>
+<option value="individual">فردي</option>
+<option value="pairs">ثنائي</option>
+<option value="mixed">متنوع</option>
+</select>
+<button class="primary" type="submit" id="generate">✨ إنشاء الحصة الاحترافية</button>
 </form>
+</div>
+
+<div class="card result" id="result">
+<h2 id="resultTitle">📋 خطة الحصة الرياضية</h2>
+<div id="output"></div>
+<div class="actions">
+<button class="primary" onclick="saveLesson()" id="saveBtn">حفظ الحصة</button>
+<button class="primary secondary" onclick="window.print()" id="printBtn">طباعة / حفظ PDF</button>
+</div>
+</div>
 </section>
 
-<section class="card result" id="result">
-<h2 id="resultTitle">📋 الحصة الرياضية المقترحة</h2>
-<div id="lessonOutput"></div>
-<button onclick="window.print()" id="print">طباعة الحصة</button>
+<section id="library" class="panel">
+<div class="card">
+<h2 id="libraryTitle">📚 مكتبة حصصي</h2>
+<p id="libraryInfo">الحصص محفوظة على هذا الجهاز فقط.</p>
+<div id="savedList"></div>
+</div>
+</section>
+
+<section id="about" class="panel">
+<div class="card">
+<h2 id="aboutTitle">عن Sports Education AI</h2>
+<p id="aboutText">منصة مساعدة في التخطيط التربوي الرياضي، تهدف إلى تسهيل إعداد الحصص وتطوير التعلم الحركي والمهاري.</p>
+<div class="notice" id="disclaimer">المقترحات أدوات مساعدة، ويجب على الأستاذ أو المدرب مراجعة ملاءمتها للمشاركين والظروف الميدانية قبل التنفيذ.</div>
+</div>
 </section>
 </main>
-
-<footer>Sports Education AI © 2026</footer>
+<footer>Sports Education AI · Educational Sports Planner · 2026</footer>
 
 <script>
-const translations={
+const T={
 ar:{
-subtitle:"مساعدك الذكي في التربية البدنية والرياضية",
-welcome:"خطط حصتك الرياضية بذكاء!",
-intro:"أنشئ حصصاً رياضية منظمة وفق الأهداف التعليمية ومستوى المشاركين والوقت والمعدات المتاحة.",
-tag:"للمعلمين والطلاب والمدربين",formTitle:"⚽ إعداد حصة رياضية جديدة",
-sportLabel:"الانضباط الرياضي",ageLabel:"عمر المشاركين",
-levelLabel:"مستوى المشاركين",timeLabel:"الوقت المتاح بالدقائق",
-numberLabel:"عدد المشاركين",objectiveLabel:"الأهداف التعليمية",
-equipmentLabel:"المعدات المتاحة",generate:"إنشاء الحصة الرياضية ✨",
-resultTitle:"📋 الحصة الرياضية المقترحة",print:"طباعة الحصة",
-levels:["مبتدئ","متوسط","متقدم"],
-sports:["كرة القدم","كرة السلة","كرة اليد","ألعاب القوى","الكرة الطائرة","الجمباز"],
-audience:"الجمهور المعني",time:"الوقت",objectives:"الأهداف التعليمية",
-warm:"التسخينات",main:"التدريبات الرئيسية",equipment:"المعدات الضرورية",
-evaluation:"تقييم المتعلمين",minutes:"دقيقة",participants:"مشارك",
-warmText:"الجري الخفيف وتحريك المفاصل وتمارين التنشيط الحركي.",
-mainText:"1. شرح المهارة وعرضها عملياً.\n2. التدرب على المهارة بصورة فردية.\n3. تطبيق المهارة في مجموعات صغيرة.\n4. نشاط تطبيقي جماعي.",
-evaluationText:"ملاحظة الأداء الفني، التحكم في المهارة، المشاركة واحترام التعليمات."
+subtitle:"منصة ذكية لإعداد وتنظيم حصص التربية البدنية والرياضية",welcome:"خطط حصتك الرياضية باحترافية",
+intro:"مساعدك التربوي لإعداد حصص رياضية منظمة، وبناء تمارين متدرجة، وتقييم تعلم المشاركين.",
+audience:"للأساتذة والطلاب والمدربين",plan:"إعداد حصة",library:"حصصي المحفوظة",about:"عن المنصة",
+form:"⚙️ معلومات الحصة الرياضية",role:"صفة المستخدم",roles:["أستاذ","طالب جامعي","مدرب"],
+sport:"الانضباط الرياضي",sports:["كرة القدم","كرة السلة","كرة اليد","الكرة الطائرة","ألعاب القوى","الجمباز الأساسي"],
+age:"الفئة العمرية",level:"المستوى",levels:["مبتدئ","متوسط","متقدم"],duration:"مدة الحصة بالدقائق",
+count:"عدد المشاركين",objective:"الهدف التعليمي الرئيسي",equipment:"المعدات المتاحة",space:"المساحة المتاحة",
+spaces:["ملعب رياضي","قاعة رياضية","مساحة محدودة","فضاء خارجي"],method:"طريقة تنظيم العمل",
+methods:["مجموعات","فردي","ثنائي","متنوع"],generate:"✨ إنشاء الحصة الاحترافية",
+result:"📋 خطة الحصة الرياضية",save:"حفظ الحصة",print:"طباعة / حفظ PDF",
+libraryTitle:"📚 مكتبة حصصي",libraryInfo:"الحصص محفوظة على هذا الجهاز فقط.",
+empty:"لا توجد حصص محفوظة بعد.",aboutTitle:"عن Sports Education AI",
+aboutText:"منصة مساعدة في التخطيط التربوي الرياضي، تهدف إلى تسهيل إعداد الحصص وتطوير التعلم الحركي والمهاري.",
+disclaimer:"المقترحات أدوات مساعدة، ويجب على الأستاذ أو المدرب مراجعة ملاءمتها للمشاركين والظروف الميدانية قبل التنفيذ.",
+aud:"الجمهور المعني",time:"الوقت",objectives:"الأهداف التعليمية",warm:"التسخينات",
+main:"التدريبات الرئيسية",cool:"التهدئة والاسترجاع",equipmentTitle:"المعدات الضرورية",
+evaluation:"تقييم المتعلمين",safety:"السلامة والتنظيم",minutes:"دقيقة",min:"د",
+activity:"النشاط",methodTitle:"طريقة التنفيذ",sets:"التنظيم",criteria:"معايير التقييم",
+warmText:"جري خفيف أو مشي نشيط، تحريك المفاصل، ثم حركات ديناميكية مناسبة للنشاط. تجنب البدء بجهد مرتفع.",
+coolText:"مشي خفيف، تنفس هادئ، واسترجاع تدريجي.",
+safeText:"التحقق من سلامة الأرضية والأدوات، توفير الماء، ترك مسافات آمنة، إيقاف النشاط عند الشعور بألم أو دوار، ومراعاة الفروق الفردية.",
+saveOK:"تم حفظ الحصة.",delete:"حذف",open:"عرض",noEquipment:"حضّر الأدوات المتاحة أو استخدم بديلاً آمناً.",
+levelNames:["مبتدئ","متوسط","متقدم"],score:"بطاقة ملاحظة الأداء",
+scoreItems:["فهم التعليمات","تنفيذ المهارة","التحكم والتوازن","التعاون والمشاركة","احترام قواعد السلامة"],
+total:"الوقت الإجمالي",phase:"المرحلة",allocation:"المدة",
+group:"المشاركون",objectiveDefault:"تحسين الأداء الحركي والمهاري في النشاط المختار.",
+missing:"يرجى إدخال عمر صحيح ومدة بين 20 و180 دقيقة.",
+spaceNote:"قسّم المشاركين إلى مجموعات صغيرة إذا كانت المساحة أو المعدات محدودة."
 },
 fr:{
-subtitle:"Votre assistant intelligent en éducation physique et sportive",
-welcome:"Planifiez vos séances sportives intelligemment !",
-intro:"Créez des séances organisées selon les objectifs pédagogiques, le niveau, le temps et le matériel disponible.",
-tag:"Pour enseignants, étudiants et entraîneurs",
-formTitle:"⚽ Préparer une séance sportive",
-sportLabel:"Discipline sportive",ageLabel:"Âge des participants",
-levelLabel:"Niveau des participants",timeLabel:"Durée disponible en minutes",
-numberLabel:"Nombre de participants",objectiveLabel:"Objectifs pédagogiques",
-equipmentLabel:"Matériel disponible",generate:"Générer la séance ✨",
-resultTitle:"📋 Séance sportive proposée",print:"Imprimer la séance",
-levels:["Débutant","Intermédiaire","Avancé"],
-sports:["Football","Basket-ball","Handball","Athlétisme","Volleyball","Gymnastique"],
-audience:"Public concerné",time:"Durée",objectives:"Objectifs pédagogiques",
-warm:"Échauffement",main:"Exercices principaux",equipment:"Matériel nécessaire",
-evaluation:"Évaluation",minutes:"minutes",participants:"participants",
-warmText:"Course légère, mobilisation articulaire et activation motrice.",
-mainText:"1. Expliquer et démontrer la compétence.\n2. Pratiquer individuellement.\n3. Travailler en petits groupes.\n4. Réaliser une activité collective.",
-evaluationText:"Observer la technique, la maîtrise, la participation et le respect des consignes."
+subtitle:"Plateforme intelligente de préparation des séances d'éducation physique",welcome:"Planifiez vos séances sportives avec professionnalisme",
+intro:"Un assistant pédagogique pour organiser les séances, progresser dans les exercices et évaluer les apprentissages.",
+audience:"Pour enseignants, étudiants et entraîneurs",plan:"Préparer une séance",library:"Mes séances",about:"À propos",
+form:"⚙️ Informations de la séance",role:"Profil",roles:["Enseignant","Étudiant","Entraîneur"],
+sport:"Discipline sportive",sports:["Football","Basket-ball","Handball","Volleyball","Athlétisme","Gymnastique de base"],
+age:"Âge",level:"Niveau",levels:["Débutant","Intermédiaire","Avancé"],duration:"Durée en minutes",
+count:"Nombre de participants",objective:"Objectif pédagogique principal",equipment:"Matériel disponible",space:"Espace disponible",
+spaces:["Terrain sportif","Salle de sport","Espace limité","Espace extérieur"],method:"Organisation",
+methods:["Groupes","Individuel","Binômes","Mixte"],generate:"✨ Générer la séance professionnelle",
+result:"📋 Plan de la séance",save:"Enregistrer",print:"Imprimer / Enregistrer PDF",
+libraryTitle:"📚 Mes séances",libraryInfo:"Les séances sont enregistrées sur cet appareil.",
+empty:"Aucune séance enregistrée.",aboutTitle:"À propos de Sports Education AI",
+aboutText:"Une plateforme d'aide à la planification pédagogique sportive et au développement des apprentissages moteurs et techniques.",
+disclaimer:"Les propositions sont des aides. L'enseignant ou l'entraîneur doit vérifier leur adaptation avant la séance.",
+aud:"Public concerné",time:"Durée",objectives:"Objectifs pédagogiques",warm:"Échauffement",
+main:"Exercices principaux",cool:"Retour au calme",equipmentTitle:"Matériel nécessaire",
+evaluation:"Évaluation des apprenants",safety:"Sécurité et organisation",minutes:"minutes",min:"min",
+activity:"Activité",methodTitle:"Consignes",sets:"Organisation",criteria:"Critères d'évaluation",
+warmText:"Course légère ou marche active, mobilisation articulaire et mouvements dynamiques adaptés. Éviter un effort intense au début.",
+coolText:"Marche lente, respiration calme et récupération progressive.",
+safeText:"Vérifier le sol et le matériel, prévoir de l'eau, garder des distances sûres, arrêter en cas de douleur ou de vertige et respecter les différences individuelles.",
+saveOK:"Séance enregistrée.",delete:"Supprimer",open:"Voir",noEquipment:"Préparer le matériel disponible ou une alternative sûre.",
+levelNames:["Débutant","Intermédiaire","Avancé"],score:"Grille d'observation",
+scoreItems:["Compréhension des consignes","Exécution de la compétence","Contrôle et équilibre","Coopération et participation","Respect de la sécurité"],
+total:"Durée totale",phase:"Phase",allocation:"Durée",group:"Participants",
+objectiveDefault:"Améliorer les capacités motrices et techniques dans l'activité choisie.",
+missing:"Saisissez un âge valide et une durée de 20 à 180 minutes.",
+spaceNote:"Former de petits groupes si l'espace ou le matériel est limité."
 },
 en:{
-subtitle:"Your intelligent physical education assistant",
-welcome:"Plan your sports lessons intelligently!",
-intro:"Create organized lessons based on learning objectives, participant level, time and available equipment.",
-tag:"For teachers, students and coaches",
-formTitle:"⚽ Create a sports lesson",
-sportLabel:"Sport discipline",ageLabel:"Participants' age",
-levelLabel:"Participants' level",timeLabel:"Available time in minutes",
-numberLabel:"Number of participants",objectiveLabel:"Learning objectives",
-equipmentLabel:"Available equipment",generate:"Generate sports lesson ✨",
-resultTitle:"📋 Proposed sports lesson",print:"Print lesson",
-levels:["Beginner","Intermediate","Advanced"],
-sports:["Football","Basketball","Handball","Athletics","Volleyball","Gymnastics"],
-audience:"Target audience",time:"Duration",objectives:"Learning objectives",
-warm:"Warm-up",main:"Main exercises",equipment:"Required equipment",
-evaluation:"Assessment",minutes:"minutes",participants:"participants",
-warmText:"Light jogging, joint mobility and movement activation.",
-mainText:"1. Explain and demonstrate the skill.\n2. Practice the skill individually.\n3. Practice in small groups.\n4. Complete a group activity.",
-evaluationText:"Observe technique, skill control, participation and following instructions."
+subtitle:"Smart platform for physical education lesson planning",welcome:"Plan your sports lessons professionally",
+intro:"A teaching assistant for organized lessons, progressive exercises and learner assessment.",
+audience:"For teachers, students and coaches",plan:"Plan a lesson",library:"Saved lessons",about:"About",
+form:"⚙️ Lesson information",role:"User role",roles:["Teacher","University student","Coach"],
+sport:"Sport discipline",sports:["Football","Basketball","Handball","Volleyball","Athletics","Basic gymnastics"],
+age:"Participants' age",level:"Level",levels:["Beginner","Intermediate","Advanced"],duration:"Duration in minutes",
+count:"Number of participants",objective:"Main learning objective",equipment:"Available equipment",space:"Available space",
+spaces:["Sports field","Sports hall","Limited space","Outdoor area"],method:"Organization",
+methods:["Groups","Individual","Pairs","Mixed"],generate:"✨ Generate professional lesson",
+result:"📋 Lesson plan",save:"Save lesson",print:"Print / Save PDF",
+libraryTitle:"📚 My lessons",libraryInfo:"Lessons are saved on this device.",
+empty:"No saved lessons yet.",aboutTitle:"About Sports Education AI",
+aboutText:"A sports education planning assistant designed to support lesson preparation and motor and skill learning.",
+disclaimer:"Suggestions are aids. Teachers and coaches must review suitability before carrying out activities.",
+aud:"Target audience",time:"Duration",objectives:"Learning objectives",warm:"Warm-up",
+main:"Main exercises",cool:"Cool-down",equipmentTitle:"Required equipment",
+evaluation:"Learner assessment",safety:"Safety and organization",minutes:"minutes",min:"min",
+activity:"Activity",methodTitle:"Instructions",sets:"Organization",criteria:"Assessment criteria",
+warmText:"Light jogging or brisk walking, joint mobility and suitable dynamic movements. Avoid intense effort at the start.",
+coolText:"Gentle walking, calm breathing and gradual recovery.",
+safeText:"Check the floor and equipment, provide water, maintain safe distances, stop if pain or dizziness occurs, and respect individual differences.",
+saveOK:"Lesson saved.",delete:"Delete",open:"View",noEquipment:"Prepare available equipment or a safe alternative.",
+levelNames:["Beginner","Intermediate","Advanced"],score:"Performance observation checklist",
+scoreItems:["Understanding instructions","Skill execution","Control and balance","Cooperation and participation","Following safety rules"],
+total:"Total duration",phase:"Phase",allocation:"Duration",group:"Participants",
+objectiveDefault:"Improve motor and technical performance in the selected activity.",
+missing:"Enter a valid age and a duration between 20 and 180 minutes.",
+spaceNote:"Use small groups if space or equipment is limited."
 }
 };
 
-function changeLanguage(){
-const lang=document.getElementById("language").value;
-const t=translations[lang];
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-["subtitle","welcome","intro","tag","formTitle","sportLabel","ageLabel","levelLabel","timeLabel","numberLabel","objectiveLabel","equipmentLabel","generate","resultTitle","print"].forEach(id=>{
-document.getElementById(id).textContent=t[id];
-});
-document.querySelectorAll("#level option").forEach((o,i)=>o.textContent=t.levels[i]);
-document.querySelectorAll("#sport option").forEach((o,i)=>o.textContent=t.sports[i]);
+const sports={
+football:{
+ar:[
+["تمرير الكرة في أزواج","تمرير الكرة بالقدم الداخلية لمسافة قصيرة مع استقبالها بهدوء.","أزواج",["تمرير ثابت","تمرير بعد الحركة","تمرير مع تغيير المسافة"]],
+["قيادة الكرة بين الأقماع","قيادة الكرة بلمسات قصيرة مع إبقاء الكرة قريبة.","مسارات فردية",["قيادة مستقيمة","تغيير الاتجاه","قيادة مع رفع الرأس"]],
+["التمرير في مساحة مصغرة","تبادل التمريرات مع التحرك وخلق زوايا دعم.","مجموعات صغيرة",["3 ضد 1 دون ضغط قوي","4 ضد 2","لعبة مصغرة بقواعد التمرير"]]
+],
+fr:[
+["Passe en binôme","Passer avec l'intérieur du pied et contrôler doucement.","Binômes",["Passe statique","Passe en mouvement","Varier la distance"]],
+["Conduite entre plots","Conduire le ballon par petites touches en gardant le contrôle.","Parcours individuels",["Ligne droite","Changement de direction","Lever la tête"]],
+["Jeu de passes réduit","Échanger les passes en mouvement et créer des solutions.","Petits groupes",["3 contre 1","4 contre 2","Jeu réduit avec règle de passes"]]
+],
+en:[
+["Pair passing","Pass with the inside of the foot and control gently.","Pairs",["Stationary passing","Passing while moving","Vary the distance"]],
+["Dribbling through cones","Use short touches and keep the ball close.","Individual lanes",["Straight line","Change direction","Look up while dribbling"]],
+["Small-sided passing game","Exchange passes while moving and create support options.","Small groups",["3 vs 1","4 vs 2","Small game with passing rule"]]
+]
+},
+basketball:{
+ar:[
+["تمرير الصدر","تمرير الكرة من أمام الصدر نحو الزميل واستقبالها باليدين.","أزواج",["تمرير ثابت","تمرير مع خطوة","تمرير أثناء الحركة"]],
+["التنطيط باليد المسيطرة","تنطيط الكرة بارتفاع مناسب مع النظر للأمام.","فردي",["في المكان","أثناء المشي","تغيير اليد والاتجاه"]],
+["تمرير وتحرك","تمرير الكرة ثم التحرك إلى مساحة فارغة لاستقبالها.","مجموعات",["تمرير ثنائي","مثلث تمرير","لعبة مصغرة"]]
+],
+fr:[
+["Passe à deux mains","Passer depuis la poitrine et réceptionner à deux mains.","Binômes",["Passe statique","Avec un pas","En mouvement"]],
+["Dribble contrôlé","Faire rebondir le ballon à hauteur adaptée en regardant devant.","Individuel",["Sur place","En marchant","Changer de main et direction"]],
+["Passe et déplacement","Passer puis se déplacer vers un espace libre.","Groupes",["Passe en binôme","Triangle de passes","Jeu réduit"]]
+],
+en:[
+["Chest pass","Pass from the chest and receive with both hands.","Pairs",["Stationary pass","Add a step","Pass while moving"]],
+["Controlled dribbling","Bounce the ball at a suitable height while looking ahead.","Individual",["In place","While walking","Change hand and direction"]],
+["Pass and move","Pass then move into open space to receive again.","Groups",["Pair passing","Passing triangle","Small-sided game"]]
+]
+},
+handball:{
+ar:[
+["تمرير واستقبال","تمرير الكرة واستقبالها باليدين مع توجيه الجسم نحو الزميل.","أزواج",["تمرير ثابت","تمرير مع خطوة","تمرير متحرك"]],
+["التنقل بالكرة","التنقل وفق قواعد اللعبة مع المحافظة على التحكم بالكرة.","مسارات",["حركة دون ضغط","تغيير الاتجاه","تنسيق الحركة والتمرير"]],
+["تبادل التمريرات","تبادل الكرة في مجموعات مع البحث عن مساحة مناسبة.","مجموعات",["3 لاعبين","إضافة مدافع سلبي","لعبة مصغرة"]]
+],
+fr:[
+["Passe et réception","Passer et recevoir à deux mains face au partenaire.","Binômes",["Passe statique","Avec un pas","En mouvement"]],
+["Déplacement avec ballon","Se déplacer selon les règles tout en contrôlant le ballon.","Parcours",["Sans pression","Changer de direction","Coordonner déplacement et passe"]],
+["Échanges de passes","Échanger le ballon en groupe et chercher un espace libre.","Groupes",["3 joueurs","Défenseur passif","Jeu réduit"]]
+],
+en:[
+["Passing and catching","Pass and receive with both hands facing the partner.","Pairs",["Stationary pass","Add a step","Moving pass"]],
+["Moving with the ball","Move according to game rules while maintaining control.","Lanes",["Without pressure","Change direction","Coordinate movement and passing"]],
+["Passing exchanges","Exchange the ball in groups and find open space.","Groups",["Three players","Add passive defender","Small-sided game"]]
+]
+},
+volleyball:{
+ar:[
+["تمرير الكرة من الأسفل","ضم الساعدين وتوجيه الكرة للأعلى بحركة متوازنة.","أزواج",["محاكاة الحركة","رمي واستقبال","تمرير متبادل"]],
+["تمرير من الأعلى","توجيه الكرة بأطراف الأصابع فوق الجبهة دون إجهاد.","أزواج",["محاكاة دون كرة","رمي خفيف","تمرير متبادل"]],
+["تعاون ثلاثي","استقبال ثم إعداد الكرة وإعادتها بشكل تعاوني.","ثلاثيات",["استقبال","استقبال وإعداد","تبادل ثلاثي"]]
+],
+fr:[
+["Manchette","Joindre les avant-bras et orienter le ballon vers le haut.","Binômes",["Mimer le geste","Lancer et réceptionner","Échanges"]],
+["Passe haute","Orienter le ballon du bout des doigts au-dessus du front.","Binômes",["Geste sans ballon","Lancer léger","Échanges"]],
+["Coopération à trois","Réceptionner, préparer et renvoyer le ballon ensemble.","Trios",["Réception","Réception et passe","Échanges à trois"]]
+],
+en:[
+["Forearm pass","Join forearms and direct the ball upward with balance.","Pairs",["Practice the movement","Toss and receive","Exchange passes"]],
+["Overhead pass","Direct the ball with fingertips above the forehead.","Pairs",["Practice without ball","Gentle toss","Exchange passes"]],
+["Three-player cooperation","Receive, set and return the ball cooperatively.","Groups of three",["Receive","Receive and set","Three-player rally"]]
+]
+},
+athletics:{
+ar:[
+["المشي والجري المنظم","التدرج من المشي النشيط إلى الجري الخفيف وفق القدرة.","مسارات",["مشي نشيط","جري خفيف","تغيير الإيقاع براحة"]],
+["التوافق الحركي","حركات بسيطة لتنسيق الذراعين والرجلين أثناء التنقل.","مسارات",["خطوات منتظمة","رفع الركبتين بشكل معتدل","تغيير الإيقاع"]],
+["الانطلاق والتحكم","تدريبات انطلاق قصيرة ومنضبطة دون منافسة قصوى.","مجموعات",["وضع استعداد","انطلاق مريح","انطلاق مع توقف آمن"]]
+],
+fr:[
+["Marche et course","Passer progressivement de la marche active à la course légère.","Couloirs",["Marche active","Course légère","Varier le rythme avec repos"]],
+["Coordination motrice","Mouvements simples pour coordonner bras et jambes.","Couloirs",["Pas réguliers","Montée modérée des genoux","Varier le rythme"]],
+["Départ et contrôle","Exercices courts de départ sans effort maximal.","Groupes",["Position de départ","Départ confortable","Départ et arrêt sûr"]]
+],
+en:[
+["Walking and jogging","Progress from brisk walking to light jogging as appropriate.","Lanes",["Brisk walk","Light jog","Vary pace with rest"]],
+["Movement coordination","Simple movements to coordinate arms and legs.","Lanes",["Regular steps","Moderate knee lifts","Vary rhythm"]],
+["Starting and control","Short controlled starts without maximal competition.","Groups",["Ready position","Comfortable start","Start and safe stop"]]
+]
+},
+gymnastics:{
+ar:[
+["التوازن الأساسي","المحافظة على التوازن في وضعيات ثابتة وآمنة على الأرض.","فردي",["وقوف ثابت","توازن مع تغيير وضع الذراعين","توازن مع حركة بسيطة"]],
+["التوافق الحركي","تنسيق حركات الذراعين والرجلين في تسلسل بسيط.","فردي",["حركة منفصلة","حركتان متتاليتان","تسلسل حركي"]],
+["سلسلة حركية أرضية بسيطة","ربط حركات سهلة على بساط مع إشراف مباشر.","مجموعات",["وضعيات أرضية بسيطة","ربط وضعيتين","عرض تسلسل آمن"]]
+],
+fr:[
+["Équilibre de base","Maintenir des positions stables et sûres au sol.","Individuel",["Position stable","Changer la position des bras","Petit mouvement"]],
+["Coordination motrice","Coordonner bras et jambes dans une séquence simple.","Individuel",["Mouvements séparés","Deux mouvements liés","Séquence motrice"]],
+["Enchaînement simple au sol","Relier des mouvements faciles sur tapis avec supervision.","Groupes",["Positions au sol","Relier deux positions","Présenter une séquence sûre"]]
+],
+en:[
+["Basic balance","Maintain stable and safe positions on the floor.","Individual",["Stable stance","Change arm position","Add a small movement"]],
+["Movement coordination","Coordinate arms and legs in a simple sequence.","Individual",["Separate movements","Link two movements","Movement sequence"]],
+["Simple floor sequence","Link easy movements on a mat with direct supervision.","Groups",["Simple floor positions","Link two positions","Present a safe sequence"]]
+]
+}
+};
+
+const names={
+ar:["كرة القدم","كرة السلة","كرة اليد","الكرة الطائرة","ألعاب القوى","الجمباز الأساسي"],
+fr:["Football","Basket-ball","Handball","Volleyball","Athlétisme","Gymnastique de base"],
+en:["Football","Basketball","Handball","Volleyball","Athletics","Basic gymnastics"]
+};
+const keys=["football","basketball","handball","volleyball","athletics","gymnastics"];
+let lang="ar",lastLesson=null;
+
+function setLanguage(v){
+lang=v;const t=T[lang];
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+const ids={subtitle:"subtitle",welcome:"welcome",intro:"intro",audience:"audience",form:"formTitle",role:"roleLabel",sport:"sportLabel",age:"ageLabel",level:"levelLabel",duration:"timeLabel",count:"countLabel",objective:"objectiveLabel",equipment:"equipmentLabel",space:"spaceLabel",method:"methodLabel",generate:"generate",result:"resultTitle",save:"saveBtn",print:"printBtn",libraryTitle:"libraryTitle",libraryInfo:"libraryInfo",aboutTitle:"aboutTitle",aboutText:"aboutText",disclaimer:"disclaimer"};
+Object.keys(ids).forEach(k=>document.getElementById(ids[k]).textContent=t[k]);
+document.getElementById("tabPlan").textContent=t.plan;
+document.getElementById("tabLibrary").textContent=t.library;
+document.getElementById("tabAbout").textContent=t.about;
+fillSelect("role",t.roles);fillSelect("sport",t.sports);fillSelect("level",t.levels);fillSelect("space",t.spaces);fillSelect("method",t.methods);
+if(lastLesson)renderLesson(lastLesson);
+showSaved();
+}
+function fillSelect(id,labels){[...document.getElementById(id).options].forEach((o,i)=>o.textContent=labels[i]);}
+function tab(id,btn){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+if(id==="library")showSaved();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function createLesson(data){
+const t=T[lang],s=data.sport,l=data.level;
+const db=sports[s][lang];
+const total=data.duration;
+const warm=Math.round(total*.15),cool=Math.round(total*.10),assessment=Math.round(total*.10);
+const main=total-warm-cool-assessment;
+const age=Number(data.age);
+const intensity=age<10?"خفيفة ومناسبة للعمر":age<15?"متوسطة ومتدرجة":"متدرجة حسب الاستعداد";
+const roleLabel=t.roles[data.role==="teacher"?0:data.role==="student"?1:2];
+const levelName=t.levelNames[["beginner","intermediate","advanced"].indexOf(l)];
+const stage= l==="beginner"?0:l==="intermediate"?1:2;
+const items=db.map((x,i)=>({
+name:x[0],description:x[1],organization:x[2],progression:x[3],
+duration:Math.max(4,Math.round(main/3))
+}));
+const needed={
+football:["كرات مناسبة","أقماع أو علامات أرضية","صافرة اختيارية"],
+basketball:["كرات سلة مناسبة","أقماع","سلة متاحة"],
+handball:["كرات يد مناسبة","أقماع","مرمى أو أهداف محددة"],
+volleyball:["كرات طائرة مناسبة","شبكة اختيارية","علامات أرضية"],
+athletics:["مساحة آمنة ومحددة","أقماع أو علامات","ساعة توقيت اختيارية"],
+gymnastics:["بساط رياضي ثابت وغير منزلق","مساحة خالية","إشراف مباشر"]
+}[s];
+const available=data.equipment.trim();
+return {
+id:Date.now(),sport:s,age,level:l,duration:total,count:data.count,objective:data.objective||t.objectiveDefault,
+equipment:available,space:data.space,method:data.method,role:roleLabel,
+warm,cool,assessment,main,items,needed,intensity,stage
+};
 }
 
-document.getElementById("lessonForm").addEventListener("submit",function(e){
-e.preventDefault();
-const lang=document.getElementById("language").value;
-const t=translations[lang];
-const sport=document.getElementById("sport");
-const level=document.getElementById("level");
-const age=document.getElementById("age").value;
-const time=Number(document.getElementById("time").value);
-const count=document.getElementById("number").value;
-const objective=document.getElementById("objective").value;
-const equipment=document.getElementById("equipment").value;
-if(time<15||time>180){alert("Please enter a duration between 15 and 180 minutes.");return;}
-const warmTime=Math.round(time*.2);
-const mainTime=Math.round(time*.65);
-const coolTime=time-warmTime-mainTime;
-const title=sport.options[sport.selectedIndex].text;
-const levelName=level.options[level.selectedIndex].text;
-const output=document.getElementById("lessonOutput");
-const section=(name,content)=>"<h3>"+name+"</h3><p>"+content+"</p>";
-output.innerHTML=
-section("1. "+t.sportLabel,title)+
-section("2. "+t.audience,age+" years — "+levelName+" — "+count+" "+t.participants)+
-section("3. "+t.time,time+" "+t.minutes)+
-section("4. "+t.objectives,objective||t.mainText)+
-section("5. "+t.warm,warmTime+" "+t.minutes+": "+t.warmText)+
-section("6. "+t.main,mainTime+" "+t.minutes+":\n"+t.mainText+"\n"+coolTime+" "+t.minutes+": "+(lang==="ar"?"تهدئة واسترجاع تدريجي.":lang==="fr"?"Retour au calme progressif.":"Cool-down and recovery."))+
-section("7. "+t.equipment,equipment||"—")+
-section("8. "+t.evaluation,t.evaluationText);
+function renderLesson(x){
+const t=T[lang],sportIndex=keys.indexOf(x.sport);
+const sportName=names[lang][sportIndex];
+const levels=t.levelNames;
+const activityNames=x.items.map(a=>a.name);
+const stageNames=x.items.map(a=>a.progression[x.stage]);
+let html="";
+const section=(n,title,content)=>`<h3>${n}. ${title}</h3>${content}`;
+html+=`<div class="meta"><span>${esc(sportName)}</span><span>${esc(levels[["beginner","intermediate","advanced"].indexOf(x.level)])}</span><span>${x.duration} ${t.minutes}</span></div>`;
+html+=section(1,t.aud,`<p>${x.age} · ${x.count} · ${esc(x.role)}</p>`);
+html+=section(2,t.time,`<p>${t.total}: <b>${x.duration} ${t.minutes}</b></p><table><tr><th>${t.phase}</th><th>${t.allocation}</th></tr><tr><td>${t.warm}</td><td>${x.warm} ${t.min}</td></tr><tr><td>${t.main}</td><td>${x.main} ${t.min}</td></tr><tr><td>${t.evaluation}</td><td>${x.assessment} ${t.min}</td></tr><tr><td>${t.cool}</td><td>${x.cool} ${t.min}</td></tr></table>`);
+html+=section(3,t.objectives,`<p>${esc(x.objective)}</p>`);
+html+=section(4,t.warm,`<p>${x.warm} ${t.minutes}: ${t.warmText}</p>`);
+let ex="";
+x.items.forEach((a,i)=>{
+const mins=i===0?Math.round(x.main*.3):i===1?Math.round(x.main*.3):x.main-Math.round(x.main*.6);
+ex+=`<div class="exercise"><b>${i+1}. ${esc(activityNames[i])}</b><p>${esc(a.description)}</p><p><b>${t.methodTitle}:</b> ${esc(stageNames[i])}</p><div class="meta"><span>${mins} ${t.min}</span><span>${esc(a.organization)}</span></div></div>`;
+});
+html+=section(5,t.main,ex);
+html+=section(6,t.cool,`<p>${x.cool} ${t.minutes}: ${t.coolText}</p>`);
+html+=section(7,t.equipmentTitle,`<p>${x.equipment?esc(x.equipment):x.needed.map(esc).join("، ")}</p><p><small>${t.spaceNote}</small></p>`);
+let checks=t.scoreItems.map((s,i)=>`<tr><td>${esc(s)}</td><td><input type="checkbox" aria-label="${esc(s)}"></td></tr>`).join("");
+html+=section(8,t.evaluation,`<p>${t.score}</p><table><tr><th>${t.criteria}</th><th>✓</th></tr>${checks}</table>`);
+html+=section(9,t.safety,`<div class="notice">${t.safeText}</div>`);
+document.getElementById("output").innerHTML=html;
 document.getElementById("result").style.display="block";
+}
+
+document.getElementById("form").addEventListener("submit",e=>{
+e.preventDefault();
+const age=Number(document.getElementById("age").value);
+const duration=Number(document.getElementById("duration").value);
+if(age<6||age>80||duration<20||duration>180){alert(T[lang].missing);return;}
+const data={
+sport:document.getElementById("sport").value,
+age,level:document.getElementById("level").value,duration,
+count:Math.max(1,Number(document.getElementById("count").value)||1),
+objective:document.getElementById("objective").value,
+equipment:document.getElementById("equipment").value,
+space:document.getElementById("space").value,
+method:document.getElementById("method").value,
+role:document.getElementById("role").value
+};
+lastLesson=createLesson(data);
+renderLesson(lastLesson);
 document.getElementById("result").scrollIntoView({behavior:"smooth"});
 });
+
+function saveLesson(){
+if(!lastLesson)return;
+let list=JSON.parse(localStorage.getItem("sportsLessons")||"[]");
+list.unshift(lastLesson);
+localStorage.setItem("sportsLessons",JSON.stringify(list.slice(0,50)));
+alert(T[lang].saveOK);showSaved();
+}
+function showSaved(){
+const list=JSON.parse(localStorage.getItem("sportsLessons")||"[]");
+const box=document.getElementById("savedList");
+if(!list.length){box.textContent=T[lang].empty;return;}
+box.innerHTML=list.map(x=>{
+const i=keys.indexOf(x.sport);
+return `<div class="saved-item"><b>${esc(names[lang][i])}</b><p>${x.age} · ${x.duration} ${T[lang].minutes} · ${esc(T[lang].levelNames[["beginner","intermediate","advanced"].indexOf(x.level)])}</p><button onclick="loadSaved(${x.id})">${T[lang].open}</button><button class="danger" onclick="deleteSaved(${x.id})">${T[lang].delete}</button></div>`;
+}).join("");
+}
+function loadSaved(id){
+const list=JSON.parse(localStorage.getItem("sportsLessons")||"[]");
+lastLesson=list.find(x=>x.id===id);
+if(lastLesson){renderLesson(lastLesson);tab("planner",document.getElementById("tabPlan"));document.getElementById("result").scrollIntoView();}
+}
+function deleteSaved(id){
+let list=JSON.parse(localStorage.getItem("sportsLessons")||"[]");
+list=list.filter(x=>x.id!==id);
+localStorage.setItem("sportsLessons",JSON.stringify(list));showSaved();
+}
+setLanguage("ar");
 </script>
 </body>
 </html>
