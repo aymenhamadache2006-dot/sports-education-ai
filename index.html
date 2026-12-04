@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2b">
+<title>Sports Education AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172438}
+header{background:#101b2b;color:white;padding:22px 18px}
+.brand{font-size:23px;font-weight:bold;color:#61d6a5}
+header p{color:#c4d1df;font-size:14px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+select,input,button{font:inherit}
+nav select{padding:9px;border-radius:8px}
+main{max-width:760px;margin:25px auto;padding:0 15px}
+.hero{background:#183653;color:white;padding:25px;border-radius:17px;margin-bottom:20px}
+.hero h1{font-size:25px;margin-top:0}
+.hero p{line-height:1.8;color:#d6e6f3}
+.card{background:white;border-radius:15px;padding:20px;margin-bottom:20px;box-shadow:0 3px 15px #17243812}
+h2{font-size:20px;color:#183653}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+input,select{width:100%;padding:12px;border:1px solid #d6deea;border-radius:9px;background:white}
+button{border:0;border-radius:10px;padding:14px;background:#159b70;color:white;font-weight:bold;width:100%;margin-top:20px;cursor:pointer}
+button:active{opacity:.8}
+.result{display:none;line-height:1.9}
+.result h3{color:#159b70;border-bottom:1px solid #e5eaf0;padding-bottom:6px}
+.result p{white-space:pre-line}
+.tag{display:inline-block;background:#e5f7ef;color:#08764f;padding:5px 10px;border-radius:20px;font-size:12px}
+footer{text-align:center;color:#718096;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="brand">🏅 Sports Education AI</div>
+<select id="language" onchange="changeLanguage()">
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+</nav>
+<p id="subtitle">مساعدك الذكي في التربية البدنية والرياضية</p>
+</header>
+
+<main>
+<section class="hero">
+<h1 id="welcome">خطط حصتك الرياضية بذكاء!</h1>
+<p id="intro">أنشئ حصصاً رياضية منظمة وفق الأهداف التعليمية ومستوى المشاركين والوقت والمعدات المتاحة.</p>
+<span class="tag" id="tag">للمعلمين والطلاب والمدربين</span>
+</section>
+
+<section class="card">
+<h2 id="formTitle">⚽ إعداد حصة رياضية جديدة</h2>
+<form id="lessonForm">
+<label id="sportLabel">الانضباط الرياضي</label>
+<select id="sport">
+<option value="football">كرة القدم</option>
+<option value="basketball">كرة السلة</option>
+<option value="handball">كرة اليد</option>
+<option value="athletics">ألعاب القوى</option>
+<option value="volleyball">الكرة الطائرة</option>
+<option value="gymnastics">الجمباز</option>
+</select>
+
+<label id="ageLabel">عمر المشاركين</label>
+<input id="age" type="number" min="5" max="80" placeholder="مثال: 14" required>
+
+<label id="levelLabel">مستوى المشاركين</label>
+<select id="level">
+<option value="beginner" id="beginner">مبتدئ</option>
+<option value="intermediate" id="intermediate">متوسط</option>
+<option value="advanced" id="advanced">متقدم</option>
+</select>
+
+<label id="timeLabel">الوقت المتاح بالدقائق</label>
+<input id="time" type="number" min="15" max="180" value="60" required>
+
+<label id="numberLabel">عدد المشاركين</label>
+<input id="number" type="number" min="1" max="100" value="20">
+
+<label id="objectiveLabel">الأهداف التعليمية</label>
+<input id="objective" placeholder="مثال: تحسين التمرير والتحكم بالكرة">
+
+<label id="equipmentLabel">المعدات المتاحة</label>
+<input id="equipment" placeholder="مثال: كرات وأقماع وصفارة">
+
+<button type="submit" id="generate">إنشاء الحصة الرياضية ✨</button>
+</form>
+</section>
+
+<section class="card result" id="result">
+<h2 id="resultTitle">📋 الحصة الرياضية المقترحة</h2>
+<div id="lessonOutput"></div>
+<button onclick="window.print()" id="print">طباعة الحصة</button>
+</section>
+</main>
+
+<footer>Sports Education AI © 2026</footer>
+
+<script>
+const translations={
+ar:{
+subtitle:"مساعدك الذكي في التربية البدنية والرياضية",
+welcome:"خطط حصتك الرياضية بذكاء!",
+intro:"أنشئ حصصاً رياضية منظمة وفق الأهداف التعليمية ومستوى المشاركين والوقت والمعدات المتاحة.",
+tag:"للمعلمين والطلاب والمدربين",formTitle:"⚽ إعداد حصة رياضية جديدة",
+sportLabel:"الانضباط الرياضي",ageLabel:"عمر المشاركين",
+levelLabel:"مستوى المشاركين",timeLabel:"الوقت المتاح بالدقائق",
+numberLabel:"عدد المشاركين",objectiveLabel:"الأهداف التعليمية",
+equipmentLabel:"المعدات المتاحة",generate:"إنشاء الحصة الرياضية ✨",
+resultTitle:"📋 الحصة الرياضية المقترحة",print:"طباعة الحصة",
+levels:["مبتدئ","متوسط","متقدم"],
+sports:["كرة القدم","كرة السلة","كرة اليد","ألعاب القوى","الكرة الطائرة","الجمباز"],
+audience:"الجمهور المعني",time:"الوقت",objectives:"الأهداف التعليمية",
+warm:"التسخينات",main:"التدريبات الرئيسية",equipment:"المعدات الضرورية",
+evaluation:"تقييم المتعلمين",minutes:"دقيقة",participants:"مشارك",
+warmText:"الجري الخفيف وتحريك المفاصل وتمارين التنشيط الحركي.",
+mainText:"1. شرح المهارة وعرضها عملياً.\n2. التدرب على المهارة بصورة فردية.\n3. تطبيق المهارة في مجموعات صغيرة.\n4. نشاط تطبيقي جماعي.",
+evaluationText:"ملاحظة الأداء الفني، التحكم في المهارة، المشاركة واحترام التعليمات."
+},
+fr:{
+subtitle:"Votre assistant intelligent en éducation physique et sportive",
+welcome:"Planifiez vos séances sportives intelligemment !",
+intro:"Créez des séances organisées selon les objectifs pédagogiques, le niveau, le temps et le matériel disponible.",
+tag:"Pour enseignants, étudiants et entraîneurs",
+formTitle:"⚽ Préparer une séance sportive",
+sportLabel:"Discipline sportive",ageLabel:"Âge des participants",
+levelLabel:"Niveau des participants",timeLabel:"Durée disponible en minutes",
+numberLabel:"Nombre de participants",objectiveLabel:"Objectifs pédagogiques",
+equipmentLabel:"Matériel disponible",generate:"Générer la séance ✨",
+resultTitle:"📋 Séance sportive proposée",print:"Imprimer la séance",
+levels:["Débutant","Intermédiaire","Avancé"],
+sports:["Football","Basket-ball","Handball","Athlétisme","Volleyball","Gymnastique"],
+audience:"Public concerné",time:"Durée",objectives:"Objectifs pédagogiques",
+warm:"Échauffement",main:"Exercices principaux",equipment:"Matériel nécessaire",
+evaluation:"Évaluation",minutes:"minutes",participants:"participants",
+warmText:"Course légère, mobilisation articulaire et activation motrice.",
+mainText:"1. Expliquer et démontrer la compétence.\n2. Pratiquer individuellement.\n3. Travailler en petits groupes.\n4. Réaliser une activité collective.",
+evaluationText:"Observer la technique, la maîtrise, la participation et le respect des consignes."
+},
+en:{
+subtitle:"Your intelligent physical education assistant",
+welcome:"Plan your sports lessons intelligently!",
+intro:"Create organized lessons based on learning objectives, participant level, time and available equipment.",
+tag:"For teachers, students and coaches",
+formTitle:"⚽ Create a sports lesson",
+sportLabel:"Sport discipline",ageLabel:"Participants' age",
+levelLabel:"Participants' level",timeLabel:"Available time in minutes",
+numberLabel:"Number of participants",objectiveLabel:"Learning objectives",
+equipmentLabel:"Available equipment",generate:"Generate sports lesson ✨",
+resultTitle:"📋 Proposed sports lesson",print:"Print lesson",
+levels:["Beginner","Intermediate","Advanced"],
+sports:["Football","Basketball","Handball","Athletics","Volleyball","Gymnastics"],
+audience:"Target audience",time:"Duration",objectives:"Learning objectives",
+warm:"Warm-up",main:"Main exercises",equipment:"Required equipment",
+evaluation:"Assessment",minutes:"minutes",participants:"participants",
+warmText:"Light jogging, joint mobility and movement activation.",
+mainText:"1. Explain and demonstrate the skill.\n2. Practice the skill individually.\n3. Practice in small groups.\n4. Complete a group activity.",
+evaluationText:"Observe technique, skill control, participation and following instructions."
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+["subtitle","welcome","intro","tag","formTitle","sportLabel","ageLabel","levelLabel","timeLabel","numberLabel","objectiveLabel","equipmentLabel","generate","resultTitle","print"].forEach(id=>{
+document.getElementById(id).textContent=t[id];
+});
+document.querySelectorAll("#level option").forEach((o,i)=>o.textContent=t.levels[i]);
+document.querySelectorAll("#sport option").forEach((o,i)=>o.textContent=t.sports[i]);
+}
+
+document.getElementById("lessonForm").addEventListener("submit",function(e){
+e.preventDefault();
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+const sport=document.getElementById("sport");
+const level=document.getElementById("level");
+const age=document.getElementById("age").value;
+const time=Number(document.getElementById("time").value);
+const count=document.getElementById("number").value;
+const objective=document.getElementById("objective").value;
+const equipment=document.getElementById("equipment").value;
+if(time<15||time>180){alert("Please enter a duration between 15 and 180 minutes.");return;}
+const warmTime=Math.round(time*.2);
+const mainTime=Math.round(time*.65);
+const coolTime=time-warmTime-mainTime;
+const title=sport.options[sport.selectedIndex].text;
+const levelName=level.options[level.selectedIndex].text;
+const output=document.getElementById("lessonOutput");
+const section=(name,content)=>"<h3>"+name+"</h3><p>"+content+"</p>";
+output.innerHTML=
+section("1. "+t.sportLabel,title)+
+section("2. "+t.audience,age+" years — "+levelName+" — "+count+" "+t.participants)+
+section("3. "+t.time,time+" "+t.minutes)+
+section("4. "+t.objectives,objective||t.mainText)+
+section("5. "+t.warm,warmTime+" "+t.minutes+": "+t.warmText)+
+section("6. "+t.main,mainTime+" "+t.minutes+":\n"+t.mainText+"\n"+coolTime+" "+t.minutes+": "+(lang==="ar"?"تهدئة واسترجاع تدريجي.":lang==="fr"?"Retour au calme progressif.":"Cool-down and recovery."))+
+section("7. "+t.equipment,equipment||"—")+
+section("8. "+t.evaluation,t.evaluationText);
+document.getElementById("result").style.display="block";
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
