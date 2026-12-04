@@ -585,10 +585,17 @@ function renderExerciseLibrary(){
     advanced:2
   }[level];
 
-  const filtered = sport.exercises.filter(ex =>
+  
+const filtered = sport.exercises.filter(ex =>
+  ex.level === level &&
+  (
     ex.name.includes(search) ||
     ex.objective.includes(search)
-  );
+  )
+);
+
+    
+    
 
   if(!filtered.length){
     results.innerHTML = "<p>لا توجد نتائج مطابقة للبحث.</p>";
