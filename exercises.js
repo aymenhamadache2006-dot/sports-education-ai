@@ -166,6 +166,7 @@ const SPORTS_EXERCISES = {
 
 /* تجهيز بيانات التمارين وتصنيف مستوياتها */
 
+
 const exerciseLevels = {
   football: [
     "beginner", "beginner", "beginner", "intermediate",
@@ -173,8 +174,17 @@ const exerciseLevels = {
     "beginner", "intermediate", "intermediate", "intermediate",
     "intermediate", "advanced", "intermediate", "intermediate",
     "advanced", "intermediate", "intermediate", "advanced"
+  ],
+
+  basketball: [
+    "beginner", "beginner", "intermediate", "beginner",
+    "beginner", "beginner", "intermediate", "beginner",
+    "beginner", "intermediate", "intermediate", "intermediate",
+    "intermediate", "beginner", "intermediate", "intermediate",
+    "intermediate", "advanced", "intermediate", "advanced"
   ]
 };
+
 
 Object.keys(SPORTS_EXERCISES).forEach(sportKey => {
   const sport = SPORTS_EXERCISES[sportKey];
