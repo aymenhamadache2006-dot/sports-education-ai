@@ -181,9 +181,18 @@ const exerciseLevels = {
     "beginner", "beginner", "intermediate", "beginner",
     "beginner", "intermediate", "intermediate", "intermediate",
     "intermediate", "beginner", "intermediate", "intermediate",
-    "intermediate", "advanced", "intermediate", "advanced"
+    "intermediate", "advanced",     "intermediate", "advanced"
+  ],
+
+  handball: [
+    "beginner", "intermediate", "beginner", "beginner",
+    "intermediate", "beginner", "intermediate", "beginner",
+    "beginner", "intermediate", "intermediate", "intermediate",
+    "intermediate", "intermediate", "advanced", "intermediate",
+    "intermediate", "intermediate", "advanced", "advanced"
   ]
 };
+  
 
 
 Object.keys(SPORTS_EXERCISES).forEach(sportKey => {
