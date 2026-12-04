@@ -206,8 +206,8 @@ const exerciseLevels = {
     "intermediate", "intermediate", "beginner", "intermediate",
     "intermediate", "beginner", "beginner", "intermediate",
     "beginner", "beginner", "intermediate", "advanced"
-  ]
-};,
+  ],
+
 gymnastics: [
   "beginner", "beginner", "beginner", "beginner",
   "beginner", "beginner", "intermediate", "beginner",
@@ -215,7 +215,7 @@ gymnastics: [
   "intermediate", "intermediate", "beginner", "beginner",
   "intermediate", "beginner", "intermediate", "intermediate"
 ]
-
+};
   
 
   
@@ -284,5 +284,3 @@ window.searchSportsExercises = function(keyword) {
 console.log("Sports Education AI Exercise Library Loaded");
 console.log("Total exercises:", Object.values(SPORTS_EXERCISES)
   .reduce((total, sport) => total + sport.exercises.length, 0));
-
-window.SPORTS_EXERCISES = SPORTS_EXERCISES;
