@@ -284,3 +284,5 @@ window.searchSportsExercises = function(keyword) {
 console.log("Sports Education AI Exercise Library Loaded");
 console.log("Total exercises:", Object.values(SPORTS_EXERCISES)
   .reduce((total, sport) => total + sport.exercises.length, 0));
+
+window.SPORTS_EXERCISES = SPORTS_EXERCISES;
