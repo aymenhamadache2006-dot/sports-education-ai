@@ -207,7 +207,8 @@ const exerciseLevels = {
     "intermediate", "beginner", "beginner", "intermediate",
     "beginner", "beginner", "intermediate", "advanced"
   ]
-};,gymnastics: [
+};,
+gymnastics: [
   "beginner", "beginner", "beginner", "beginner",
   "beginner", "beginner", "intermediate", "beginner",
   "beginner", "beginner", "intermediate", "beginner",
