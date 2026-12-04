@@ -213,7 +213,7 @@ gymnastics: [
   "beginner", "beginner", "intermediate", "beginner",
   "beginner", "beginner", "intermediate", "beginner",
   "intermediate", "intermediate", "beginner", "beginner",
-  "intermediate", "beginner", "intermediate", "intermediate"
+  "intermediate", "advanced", "advanced", "advanced"
 ]
 };
   
