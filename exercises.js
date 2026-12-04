@@ -189,7 +189,6 @@ const exerciseLevels = {
     "intermediate", "beginner", "intermediate", "beginner",
     "beginner", "intermediate", "intermediate", "intermediate",
     "intermediate", "intermediate", "advanced", "intermediate",
-    
     "intermediate", "intermediate", "advanced", "advanced"
   ],
 
@@ -199,8 +198,18 @@ const exerciseLevels = {
     "intermediate", "intermediate", "intermediate", "beginner",
     "beginner", "intermediate", "intermediate", "beginner",
     "intermediate", "intermediate", "advanced", "advanced"
+  ],
+
+  athletics: [
+    "beginner", "beginner", "intermediate", "beginner",
+    "intermediate", "beginner", "intermediate", "intermediate",
+    "intermediate", "intermediate", "beginner", "intermediate",
+    "intermediate", "beginner", "beginner", "intermediate",
+    "beginner", "beginner", "intermediate", "advanced"
   ]
 };
+
+  
 
   
 
