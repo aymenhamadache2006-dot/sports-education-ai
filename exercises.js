@@ -189,9 +189,21 @@ const exerciseLevels = {
     "intermediate", "beginner", "intermediate", "beginner",
     "beginner", "intermediate", "intermediate", "intermediate",
     "intermediate", "intermediate", "advanced", "intermediate",
+    
+    "intermediate", "intermediate", "advanced", "advanced"
+  ],
+
+  volleyball: [
+    "beginner", "beginner", "beginner", "beginner",
+    "intermediate", "beginner", "beginner", "intermediate",
+    "intermediate", "intermediate", "intermediate", "beginner",
+    "beginner", "intermediate", "intermediate", "beginner",
     "intermediate", "intermediate", "advanced", "advanced"
   ]
 };
+
+  
+
   
 
 
