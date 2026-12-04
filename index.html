@@ -81,6 +81,9 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
 <div class="tabs">
 <button class="active" onclick="tab('planner',this)" id="tabPlan">إعداد حصة</button>
 <button onclick="tab('library',this)" id="tabLibrary">حصصي المحفوظة</button>
+<button onclick="tab('exerciseLibrary',this)" id="tabExercises">
+📚 مكتبة التمارين
+</button>
 <button onclick="tab('about',this)" id="tabAbout">عن المنصة</button>
 </div>
 
@@ -432,12 +435,22 @@ showSaved();
 }
 function fillSelect(id,labels){[...document.getElementById(id).options].forEach((o,i)=>o.textContent=labels[i]);}
 function tab(id,btn){
-document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-if(id==="library")showSaved();
+  document.querySelectorAll(".panel").forEach(p=>
+    p.classList.remove("active")
+  );
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".tabs button").forEach(b=>
+    b.classList.remove("active")
+  );
+
+  btn.classList.add("active");
+
+  if(id==="library") showSaved();
+  if(id==="exerciseLibrary") renderExerciseLibrary();
 }
+
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 function createLesson(data){
@@ -545,6 +558,87 @@ let list=JSON.parse(localStorage.getItem("sportsLessons")||"[]");
 list=list.filter(x=>x.id!==id);
 localStorage.setItem("sportsLessons",JSON.stringify(list));showSaved();
 }
+
+function renderExerciseLibrary(){
+
+  const sportKey = document.getElementById("exerciseSport").value;
+  const level = document.getElementById("exerciseLevel").value;
+  const search = document.getElementById("exerciseSearch").value.trim();
+
+  const sport = window.SPORTS_EXERCISES?.[sportKey];
+  const results = document.getElementById("exerciseResults");
+
+  if(!sport){
+    results.innerHTML = "<p>تعذر تحميل مكتبة التمارين.</p>";
+    return;
+  }
+
+  const levelNames = {
+    beginner:"مبتدئ",
+    intermediate:"متوسط",
+    advanced:"متقدم"
+  };
+
+  const levelIndex = {
+    beginner:0,
+    intermediate:1,
+    advanced:2
+  }[level];
+
+  const filtered = sport.exercises.filter(ex =>
+    ex.name.includes(search) ||
+    ex.objective.includes(search)
+  );
+
+  if(!filtered.length){
+    results.innerHTML = "<p>لا توجد نتائج مطابقة للبحث.</p>";
+    return;
+  }
+
+  results.innerHTML = filtered.map((ex,index)=>`
+    <div class="exercise">
+      <h3>${index+1}. ${esc(ex.name)}</h3>
+
+      <p><b>الهدف التعليمي:</b>
+      ${esc(ex.objective)}</p>
+
+      <p><b>المستوى المختار:</b>
+      ${levelNames[level]}</p>
+
+      <p><b>المدة المقترحة:</b>
+      ${esc(ex.duration)}</p>
+
+      <p><b>التدرج التعليمي:</b></p>
+      <ol>
+        ${ex.instructions.map(step=>
+          `<li>${esc(step)}</li>`
+        ).join("")}
+      </ol>
+
+      <p><b>المعدات:</b>
+      ${esc(ex.equipment)}</p>
+
+      <p><b>التقييم:</b>
+      ${esc(ex.assessment)}</p>
+
+      <div class="notice">
+        <b>السلامة:</b>
+        ${esc(ex.safety)}
+      </div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("exerciseSport")
+  .addEventListener("change",renderExerciseLibrary);
+
+document.getElementById("exerciseLevel")
+  .addEventListener("change",renderExerciseLibrary);
+
+document.getElementById("exerciseSearch")
+  .addEventListener("input",renderExerciseLibrary);
+
+window.addEventListener("load",renderExerciseLibrary);
 setLanguage("ar");
 </script>
 <script src="exercises.js"></script>
