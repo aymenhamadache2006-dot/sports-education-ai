@@ -169,6 +169,38 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
 </div>
 </section>
 
+<section id="exerciseLibrary" class="panel">
+  <div class="card">
+    <h2>📚 مكتبة التمارين الرياضية</h2>
+    <p>مكتبة تعليمية لدعم المعلمين والطلاب في اختيار التمارين الرياضية.</p>
+
+    <label>اختر الرياضة</label>
+    <select id="exerciseSport">
+      <option value="football">كرة القدم</option>
+      <option value="basketball">كرة السلة</option>
+      <option value="handball">كرة اليد</option>
+      <option value="volleyball">الكرة الطائرة</option>
+      <option value="athletics">ألعاب القوى</option>
+      <option value="gymnastics">الجمباز</option>
+    </select>
+
+    <label>مستوى المشاركين</label>
+    <select id="exerciseLevel">
+      <option value="beginner">مبتدئ</option>
+      <option value="intermediate">متوسط</option>
+      <option value="advanced">متقدم</option>
+    </select>
+
+    <label>البحث عن تمرين</label>
+    <input id="exerciseSearch" type="search"
+      placeholder="اكتب اسم التمرين">
+
+    <div id="exerciseResults">
+      <p>اختر الرياضة لعرض التمارين المتاحة.</p>
+    </div>
+  </div>
+</section>
+
 <section id="about" class="panel">
 <div class="card">
 <h2 id="aboutTitle">عن Sports Education AI</h2>
