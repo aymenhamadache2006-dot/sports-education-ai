@@ -80,6 +80,9 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
 
 <div class="tabs">
 <button class="active" onclick="tab('planner',this)" id="tabPlan">إعداد حصة</button>
+<button onclick="tab('smartCoach',this)" id="tabCoach">
+🤖 المدرب الذكي AI
+</button>
 <button onclick="tab('library',this)" id="tabLibrary">حصصي المحفوظة</button>
 <button onclick="tab('exerciseLibrary',this)" id="tabExercises">
 📚 مكتبة التمارين
@@ -162,6 +165,76 @@ footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
 <button class="primary secondary" onclick="window.print()" id="printBtn">طباعة / حفظ PDF</button>
 </div>
 </div>
+</section>
+
+<section id="smartCoach" class="panel">
+
+  <div class="card">
+    <h2>🤖 AI Smart Coach</h2>
+
+    <p>
+      مدربك الذكي لإنشاء البرامج التدريبية
+      واقتراح التمارين المناسبة لمستوى المشاركين.
+    </p>
+
+    <div class="field">
+      <label>اختر الرياضة</label>
+      <select id="coachSport">
+        <option value="football">كرة القدم</option>
+        <option value="basketball">كرة السلة</option>
+        <option value="handball">كرة اليد</option>
+        <option value="volleyball">الكرة الطائرة</option>
+        <option value="athletics">ألعاب القوى</option>
+        <option value="gymnastics">الجمباز</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>المستوى التدريبي</label>
+      <select id="coachLevel">
+        <option value="beginner">مبتدئ</option>
+        <option value="intermediate">متوسط</option>
+        <option value="advanced">متقدم</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>الهدف التدريبي</label>
+      <select id="coachGoal">
+        <option value="skills">تطوير المهارات</option>
+        <option value="fitness">تحسين اللياقة البدنية</option>
+        <option value="coordination">التوافق الحركي</option>
+        <option value="speed">تطوير السرعة</option>
+        <option value="endurance">تحسين التحمل</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>مدة البرنامج بالدقائق</label>
+      <input
+        id="coachDuration"
+        type="number"
+        min="20"
+        max="180"
+        value="60"
+      >
+    </div>
+
+    <button
+      class="primary"
+      type="button"
+      onclick="generateCoachPlan()"
+    >
+      ✨ إنشاء البرنامج التدريبي
+    </button>
+
+  </div>
+
+  <div class="card result" id="coachResult">
+    <h2>📋 البرنامج التدريبي المقترح</h2>
+    <div id="coachOutput"></div>
+  </div>
+
 </section>
 
 <section id="library" class="panel">
